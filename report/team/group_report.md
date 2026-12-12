@@ -1,40 +1,51 @@
-# Báo cáo nhóm — Day 26
+# Báo cáo nhóm — Day 26, Nhom53
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Số thành viên: ...
-- Thành viên, MSSV, khúc frame và vai trò: xem [TEAM.md](../../TEAM.md)
+Nhom53, lớp K5-L2A, gồm bốn thành viên. Tên, MSSV, vai trò và khúc frame ở [TEAM.md](../../TEAM.md). Chuỗi có 25 frame (0–24); các khúc 0–4, 4–9, 9–15, 15–24 gối nhau một frame.
 
-## 2. Quy trình phối hợp và hiệu chỉnh
+## 2. Dữ liệu và quy trình Phase 1
 
-Tóm tắt kết quả buổi hiệu chỉnh frame 0 và frame 12 (số điểm bất đồng ban đầu, các quy ước nhóm đã chốt trong `QUYET_DINH.md`).
+Bản gốc cá nhân trong `nop_bai/p1/goc/` có lần lượt **110 / 163 / 201 / 161 Shape**. ZIP mới của Hào được dùng cho frame 4–9. Người dùng xác nhận ZIP mới của Đại do Đại tự gán; **161 keyframe cuboid đang hiện** trong 28 Track được chuyển thành **161 Shape**, không tạo khối nội suy. Nguồn và cách chuyển đổi ở `chia_task/PHASE1_SOURCE_MANIFEST.md`.
 
-...
+Ngày 12/12/2026, người dùng xác nhận nhóm đã kiểm trên CVAT và đồng ý phương án xử lý toàn bộ 25 bất đồng của hai ZIP mới. Bản gốc cá nhân được giữ nguyên; chỉ bản sau kiểm chéo `nop_bai/p1/<số>.json` được đồng bộ. Quyết định và trạng thái kiểm chéo ở `QUYET_DINH.md`, `KIEM_CHEO.md`.
 
-## 3. Số liệu bất đồng trước và sau xử lý
+## 3. Số liệu bất đồng
 
-Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép đầu tiên và sau khi cả nhóm sửa xong:
+| Lần ghép | Frame 4 | Frame 9 | Frame 15 | Tổng |
+|---|---:|---:|---:|---:|
+| Các bản gốc đầu tiên | 20 | 13 | 31 | 64 |
+| Hai ZIP mới, trước xử lý | 11 | 2 | 12 | 25 |
+| Sau khi áp dụng quyết định nhóm | 0 | 0 | 0 | 0 |
 
-| Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
-|---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | ... | ... | ... |
-| Phase 2 (`khac_biet_p2.csv`) | ... | ... | ... |
+Hai mươi lăm dòng gồm 15 lệch kích thước trên 15%, 9 khối chỉ một phía gán và 1 khác lớp `Car`/`Van`. Có **24 thao tác** vì một cặp frame 4 vừa khác lớp vừa khác kích thước. Bản `nop_bai/p1/nhom.json` sau ghép có **557 Shape trên 25 frame, 0 Track**. Kiểm điểm LiDAR trong cuboid cho thấy **0 khối dưới 10 điểm**. `tools/kiem_tra.py --phase 1 --so-nguoi 4` báo **0 lỗi cấu trúc**.
 
-## 4. Ba ca khó nhất
+Dữ liệu đã được chuyển sang hệ tọa độ cố định. Vì vậy không thể đánh giá điều kiện cách xe 40 m bằng khoảng cách từ cuboid tới gốc (0, 0); cần xác định vị trí xe từng frame hoặc kiểm trực quan phù hợp.
 
-Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `gid`, các ý kiến khác nhau, cách nhóm chốt và lý do):
+## 4. Ba ca khó ở frame gối
 
-1. ...
-2. ...
-3. ...
+1. **Frame 4, Car/Van gần (37,2; 3,5):** Hai người khác lớp và kích thước. Nhóm xác nhận dùng `Van` và khối của Hào trong bản sau kiểm chéo.
+2. **Frame 9, hai khối chỉ một phía gán:** Giữ Car Hào có 16 điểm LiDAR, đồng bộ sang Tuấn; bỏ Pedestrian Tuấn chỉ có 3 điểm.
+3. **Frame 15, Tuấn – Đại:** 11 cặp lệch kích thước được thống nhất theo khối Đại; bỏ Pedestrian Tuấn chỉ có 5 điểm.
 
-## 5. Tổng hợp đóng góp
+Chi tiết từng vị trí nằm ở `chia_task/de_xuat_p1_hoa_giai/DE_XUAT_25.csv`; tệp này là nhật ký kỹ thuật, không thay thế bản gốc cá nhân hoặc quyết định trên CVAT.
 
-Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEAM.md) và các tệp `report/team/<MSSV>_<HoTen>.md`.
+## 5. Đóng góp và phần còn cần thành viên tự viết
 
-## 6. Nếu làm lại (đề xuất bổ sung guideline)
+`TEAM.md` ghi vai trò đã phân công. Bốn báo cáo cá nhân theo MSSV đã được soạn từ thông tin và bằng chứng tệp; mỗi thành viên cần rà, sửa và xác nhận phần thao tác thực tế của mình trước khi tự nộp. Hiệu chỉnh chung frame 0 và 12 chưa có biên bản độc lập trong tệp hiện có; nhóm bổ sung nếu đã thực hiện.
 
-Những quy ước nào nhóm thấy nên bổ sung vào `GUIDELINE.md` hoặc quy trình kiểm chéo để giảm sai lệch giữa các thành viên:
+## 6. Bàn giao Phase 1
 
-...
+Bản Phase 1 sau kiểm chéo nằm trong `nop_bai/p1/`; bốn bản gốc cá nhân ở `nop_bai/p1/goc/`. Đã tạo commit `Phase 1` (`0f08296`) và push lên nhánh `main` của fork nhóm công khai ngày 12/12/2026.
+
+## 7. Kết quả kỹ thuật Phase 2
+
+Bốn bản xuất gốc Phase 2 từ `thannt.zip`, `hao-track.zip`, `daoquangtuan.zip`, `dai-new.zip` được lưu trong `nop_bai/p2/goc/`, với lần lượt **22 / 30 / 29 / 28 Track**. Bản gốc của Thản thiếu `gid`; Tuấn dùng ID chữ ở 28 Track và thiếu ID ở một Track; Hào và Đại có ID số trong khúc nhưng chưa dùng ID chung. Danh sách kiểm tra trước xử lý có **108 cảnh báo** tại frame 4/9/15, tương ứng **40 / 28 / 40** dòng (`chia_task/p2/khac_biet_hao_track.csv`).
+
+Nhóm xác nhận đã kiểm trên CVAT và đồng ý phương án **34 ID** trong `chia_task/p2/DE_XUAT_ID.csv`. Nhóm cũng xác nhận xe `gid=3` là **Van** trên toàn Track, dùng kích thước trung vị cho 20 Track có biến động lớn, và giữ `Outside` tại ba khoảng vắng mặt ở `gid=18/23/30`. Chi tiết quyết định ở `QUYET_DINH.md`, trạng thái kiểm chéo ở `KIEM_CHEO.md`.
+
+Bản nhóm cuối trong `nop_bai/p2/nhom.json` có **34 Track và 557 cuboid đang hiện trên 25 frame**, không trùng `gid` trong cùng frame. `SO_ID.csv` có 34 dòng; `khac_biet_p2.csv` còn **0 dòng**; kiểm tra kích thước trên ngưỡng 15% còn **0 cảnh báo**. Bản có **27 mốc Outside, 0 mốc Occluded**. `python3 tools/kiem_tra.py --phase 2 --so-nguoi 4` báo **0 lỗi cấu trúc**; 15 cảnh báo là ZIP làm việc được `.gitignore` loại khỏi commit.
+
+## 8. Phần thành viên cần xác nhận trước khi nộp cuối
+
+Bốn báo cáo cá nhân đã có bản tổng hợp từ dữ liệu và quyết định nhóm. Chưa có nhật ký thao tác trực tiếp hoặc lời tự thuật của từng người, nên các thành viên cần đọc, sửa và xác nhận trước khi tự nộp theo `RULES.md`. Nhóm cũng cần bổ sung biên bản hiệu chỉnh chung frame 0 và 12 nếu đã thực hiện; phần này chưa có xác nhận trong tài liệu hiện có.

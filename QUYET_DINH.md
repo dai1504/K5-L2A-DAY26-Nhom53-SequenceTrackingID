@@ -11,3 +11,13 @@ Ngày 12/12/2026, người dùng xác nhận đã cùng các cặp thành viên 
 | 5 | Frame 0 và 12, hiệu chỉnh chung | Chưa có biên bản độc lập của cả bốn người trong tệp hiện có. | Chưa ghi nhận, không tự dựng quyết định. | Chờ nhóm bổ sung nếu đã thực hiện. |
 
 Kết quả ghép lại: `nop_bai/p1/nhom.json` có **557 Shape trên 25 frame**; `khac_biet_p1.csv` còn **0 dòng**. Phép kiểm tự động đếm **0 khối dưới 10 điểm LiDAR** trong bản nhóm. Dữ liệu dùng hệ tọa độ cố định, nên không đo phạm vi 40 m từ gốc (0, 0).
+
+## Quyết định Phase 2
+
+Ngày 12/12/2026, người dùng xác nhận nhóm đã kiểm trên CVAT và đồng ý phương án **34 ID** trong `chia_task/p2/DE_XUAT_ID.csv`, gồm bốn cặp cần kiểm tại frame 4, 9 và 15. Nhóm xác nhận `gid=3` là **Van** trên toàn Track; bản Phase 1 giữ nguyên lớp Car ở frame 0–3 như đã nộp.
+
+Các bản xuất gốc Phase 2 được lưu nguyên trạng nhãn/ID tại `nop_bai/p2/goc/` sau khi đổi frame cục bộ sang frame nhóm. Bốn bản `nop_bai/p2/<số>.json` được đồng bộ theo 34 ID đã xác nhận và cuboid Phase 1 đã chốt. Bản nhóm `nop_bai/p2/nhom.json` ghép bằng `tools/ghep.py --track`, có 34 Track và 557 cuboid đang hiện; `khac_biet_p2.csv` có **0 dòng**. Quy trình ghép kỹ thuật và sai lệch tâm so với nguồn Track nằm ở `chia_task/p2/GHEP_P2_KIEM_TRA.csv`.
+
+Nhóm xác nhận đã xem trên CVAT và đồng ý dùng kích thước trung vị trong `chia_task/p2/DE_XUAT_KICH_THUOC.csv` cho 20 Track có biến động lớn. Bản trước chỉnh được giữ ở `chia_task/p2/de_xuat/nhom_truoc_on_dinh_kich_thuoc.json`; 27 cảnh báo trước chỉnh ở `chia_task/p2/QC_KICH_THUOC_TRUOC.csv`. Sau chỉnh, `chia_task/p2/QC_KICH_THUOC.csv` còn **0 cảnh báo** trên ngưỡng 15% so với trung vị. Bản Phase 1 giữ nguyên.
+
+Nhóm xác nhận ba khoảng vắng mặt rồi tái xuất hiện — `gid=18` ở frame 6, `gid=23` và `gid=30` ở frame 7 — là vật rời vùng gán, nên giữ `Outside` tại các frame đó. Bản nhóm có tổng 27 keyframe `Outside` và 0 keyframe `Occluded`.

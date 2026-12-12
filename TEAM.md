@@ -22,6 +22,8 @@ Mỗi task được nhập từ cùng backup và có một job gồm frame 0–2
 
 Nếu mỗi người dùng ZIP chia sẵn trong [`chia_task/`](chia_task/README.md) trên CVAT riêng, frame trong task cá nhân bắt đầu lại từ 0. Sau khi xuất `annotations.json` Phase 1, chạy `tools/chuyen_frame_p1.py` theo STT để đổi về frame gốc trước khi nộp và ghép.
 
+Các task chuẩn bị Phase 2 từ bản Phase 1 đã chốt trên CVAT máy Đại: **#57 Thản (0–4), #58 Hào (4–9), #59 Tuấn (9–15), #60 Đại (15–24)**. Bộ ZIP tương ứng và biên bản kiểm tra ở [`chia_task/p2/README.md`](chia_task/p2/README.md). Bản xuất Phase 2 được nhóm cung cấp riêng; các task chuẩn bị không thay thế bản gốc cá nhân.
+
 ## Sản phẩm từng thành viên
 
 | STT | Phase 1: cuboid | Phase 2: tracking và `gid` | Báo cáo cá nhân |

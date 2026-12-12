@@ -31,3 +31,11 @@ Các dòng dưới đây được công cụ phát hiện khi ghép bốn tệp 
 | 1 | Tuấn ↔ Đại | 15 | Car (-1.2, 11.8) | kích thước lệch quá 15% | Đã xác nhận 12/12 |
 
 **Tổng:** 25 dòng; frame 4: 11, frame 9: 2, frame 15: 12. Tệp chi tiết máy đọc được: `chia_task/PHASE1_NEW_CONFLICTS.csv`. Đã áp dụng 24 thao tác cho 25 dòng khác biệt; một cặp có đồng thời lỗi lớp và kích thước. `khac_biet_p1.csv` sau ghép còn 0 dòng.
+
+## Kiểm chéo Phase 2
+
+Nguồn ban đầu: `thannt.zip`, `hao-track.zip`, `daoquangtuan.zip`, `dai-new.zip`. Kiểm tra tự động trước thống nhất ghi 108 cảnh báo tại frame gối: 40 ở frame 4, 28 ở frame 9, 40 ở frame 15 (`chia_task/p2/khac_biet_hao_track.csv`). Người dùng xác nhận nhóm đã kiểm trên CVAT và đồng ý phương án 34 ID ở `chia_task/p2/DE_XUAT_ID.csv`, gồm bốn cặp cần kiểm. Nhóm cũng xác nhận `gid=3` dùng lớp Van toàn Track.
+
+Sau khi đổi ID và đồng bộ hình học theo bản Phase 1 đã chốt, công cụ `tools/ghep.py --track` ghi 0 dòng trong `khac_biet_p2.csv`. Bản nhóm có 34 Track, 557 cuboid đang hiện và không có hai cuboid cùng `gid` trên một frame.
+
+Nhóm đã kiểm trên CVAT và đồng ý áp dụng kích thước trung vị cho 20 Track; kiểm tra lại còn **0 cảnh báo kích thước trên 15%** (`chia_task/p2/QC_KICH_THUOC.csv`). Nhóm cũng xác nhận ba Track `gid=18/23/30` rời vùng rồi tái xuất hiện, nên giữ `Outside` tại frame 6/7/7. Bản cuối có 27 mốc `Outside`, 0 mốc `Occluded`; `khac_biet_p2.csv` vẫn có **0 dòng** sau khi ghép lại.
