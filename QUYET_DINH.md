@@ -16,8 +16,16 @@ Kết quả ghép lại: `nop_bai/p1/nhom.json` có **557 Shape trên 25 frame**
 
 Ngày 12/12/2026, người dùng xác nhận nhóm đã kiểm trên CVAT và đồng ý phương án **34 ID** trong `chia_task/p2/DE_XUAT_ID.csv`, gồm bốn cặp cần kiểm tại frame 4, 9 và 15. Nhóm xác nhận `gid=3` là **Van** trên toàn Track; bản Phase 1 giữ nguyên lớp Car ở frame 0–3 như đã nộp.
 
-Các bản xuất gốc Phase 2 được lưu nguyên trạng nhãn/ID tại `nop_bai/p2/goc/` sau khi đổi frame cục bộ sang frame nhóm. Bốn bản `nop_bai/p2/<số>.json` được đồng bộ theo 34 ID đã xác nhận và cuboid Phase 1 đã chốt. Bản nhóm `nop_bai/p2/nhom.json` ghép bằng `tools/ghep.py --track`, có 34 Track và 557 cuboid đang hiện; `khac_biet_p2.csv` có **0 dòng**. Quy trình ghép kỹ thuật và sai lệch tâm so với nguồn Track nằm ở `chia_task/p2/GHEP_P2_KIEM_TRA.csv`.
+Các bản xuất gốc Phase 2 được lưu nguyên trạng nhãn/ID tại `nop_bai/p2/goc/` sau khi đổi frame cục bộ sang frame nhóm. Bốn bản `nop_bai/p2/<số>.json` được đồng bộ theo 34 ID đã xác nhận và cuboid Phase 1 đã chốt. Bản nhóm `nop_bai/p2/nhom.json` ghép bằng `tools/ghep.py --track`, có 34 Track và 550 cuboid đang hiện; `khac_biet_p2.csv` có **0 dòng**. Quy trình ghép kỹ thuật và sai lệch tâm so với nguồn Track nằm ở `chia_task/p2/GHEP_P2_KIEM_TRA.csv`.
 
 Nhóm xác nhận đã xem trên CVAT và đồng ý dùng kích thước trung vị trong `chia_task/p2/DE_XUAT_KICH_THUOC.csv` cho 20 Track có biến động lớn. Bản trước chỉnh được giữ ở `chia_task/p2/de_xuat/nhom_truoc_on_dinh_kich_thuoc.json`; 27 cảnh báo trước chỉnh ở `chia_task/p2/QC_KICH_THUOC_TRUOC.csv`. Sau chỉnh, `chia_task/p2/QC_KICH_THUOC.csv` còn **0 cảnh báo** trên ngưỡng 15% so với trung vị. Bản Phase 1 giữ nguyên.
 
 Nhóm xác nhận ba khoảng vắng mặt rồi tái xuất hiện — `gid=18` ở frame 6, `gid=23` và `gid=30` ở frame 7 — là vật rời vùng gán, nên giữ `Outside` tại các frame đó. Bản nhóm có tổng 27 keyframe `Outside` và 0 keyframe `Occluded`.
+
+## Hiệu chỉnh Phase 2 sau khi rà soát LiDAR và ảnh camera
+
+- GID 4 còn ở mép trái ảnh frame 13 nên đặt `truncated=có`. Từ frame 14 người đi xe đạp đã ra khỏi ảnh, dù LiDAR còn điểm. Đặt `Outside` tại frame 14. Không gán chiếc xe đạp dựng bên đường.
+- GID 8 có 54 điểm trong hình chiếu đáy ở frame 22, chỉ còn 8 điểm ở frame 23 và không tái xuất hiện. Chuyển `Outside` từ frame 24 về 23. Hai thay đổi này giảm số khối đang hiện từ 557 xuống 550, giữ đủ 34 GID.
+- Ước lượng lại cao độ đáy ở đoạn 16–19 cho các GID 3, 5–9, 12–16, 18, 20–22 và 32–34 theo điểm mặt đường, các frame liền kề và mức thay đổi cao độ trong vùng. Giữ kích thước theo track.
+- GID 28 có chiều rộng 1,175 m và dải điểm cao khoảng 3 m ở đoạn cuối. Tạm giữ lớp Car theo bản gốc, chỉnh đáy theo frame, dùng chiều cao 3,07 m trên cả track và đánh dấu `uncertain=có`. Cần xác minh lại lớp và biên vật thể trên CVAT vì có thể lẫn điểm nền.
+- Kiểm tra lại 550 khối đang hiện, mỗi khối có ít nhất 10 điểm. Không còn khối có từ 3 điểm vượt đỉnh hoặc dưới đáy quá 8 cm trong vùng kiểm tra theo trục khối (mở rộng 3,35 m mỗi phía theo chiều cao). Đây là phép sàng lọc hình học. Chưa có tọa độ xe theo frame để xác minh khoảng cách 40 m hay ma trận hiệu chuẩn để đối chiếu mọi khối với ảnh.

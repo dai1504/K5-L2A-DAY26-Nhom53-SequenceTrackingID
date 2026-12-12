@@ -28,6 +28,6 @@ Sau khi mỗi người hoàn tất và tự xuất backup Phase 2, giữ bản g
 
 ## Trạng thái sau xác nhận ID
 
-Người dùng xác nhận nhóm đã kiểm trực quan và đồng ý phương án 34 ID trong `DE_XUAT_ID.csv`, đồng thời xác nhận `gid=3` dùng lớp Van ở Phase 2. Bốn bản gốc đã được lưu tại `nop_bai/p2/goc/`; bản sau kiểm chéo và bản ghép ở `nop_bai/p2/`. `khac_biet_p2.csv` hiện có 0 dòng, `SO_ID.csv` có 34 dòng, công cụ kiểm tra Phase 2 báo 0 lỗi cấu trúc. Bản nhóm có 557 cuboid đang hiện trên 25 frame.
+Người dùng xác nhận nhóm đã kiểm trực quan và đồng ý phương án 34 ID trong `DE_XUAT_ID.csv`, đồng thời xác nhận `gid=3` dùng lớp Van ở Phase 2. Bốn bản gốc đã được lưu tại `nop_bai/p2/goc/`; bản sau kiểm chéo và bản ghép ở `nop_bai/p2/`. `khac_biet_p2.csv` hiện có 0 dòng, `SO_ID.csv` có 34 dòng, công cụ kiểm tra Phase 2 báo 0 lỗi cấu trúc. Bản nhóm có 550 cuboid đang hiện trên 25 frame.
 
 Nhóm đã xác nhận dùng kích thước trung vị trong `DE_XUAT_KICH_THUOC.csv` cho 20 Track; `QC_KICH_THUOC_TRUOC.csv` lưu 27 cảnh báo trước chỉnh, còn `QC_KICH_THUOC.csv` sau chỉnh có 0 cảnh báo. Ba Track tái xuất hiện sau một frame vắng mặt là `gid=18` (frame 5→7), `gid=23` (6→8) và `gid=30` (6→8); nhóm xác nhận đó là vật rời vùng, nên giữ `Outside` tại frame giữa. Bản nhóm có 27 mốc `Outside`, 0 mốc `Occluded`.

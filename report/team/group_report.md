@@ -44,7 +44,7 @@ Bốn bản xuất gốc Phase 2 từ `thannt.zip`, `hao-track.zip`, `daoquangtu
 
 Nhóm xác nhận đã kiểm trên CVAT và đồng ý phương án **34 ID** trong `chia_task/p2/DE_XUAT_ID.csv`. Nhóm cũng xác nhận xe `gid=3` là **Van** trên toàn Track, dùng kích thước trung vị cho 20 Track có biến động lớn, và giữ `Outside` tại ba khoảng vắng mặt ở `gid=18/23/30`. Chi tiết quyết định ở `QUYET_DINH.md`, trạng thái kiểm chéo ở `KIEM_CHEO.md`.
 
-Bản nhóm cuối trong `nop_bai/p2/nhom.json` có **34 Track và 557 cuboid đang hiện trên 25 frame**, không trùng `gid` trong cùng frame. `SO_ID.csv` có 34 dòng; `khac_biet_p2.csv` còn **0 dòng**; kiểm tra kích thước trên ngưỡng 15% còn **0 cảnh báo**. Bản có **27 mốc Outside, 0 mốc Occluded**. `python3 tools/kiem_tra.py --phase 2 --so-nguoi 4` báo **0 lỗi cấu trúc**; 15 cảnh báo là ZIP làm việc được `.gitignore` loại khỏi commit.
+Bản nhóm cuối trong `nop_bai/p2/nhom.json` có **34 Track và 550 cuboid đang hiện trên 25 frame**, không trùng `gid` trong cùng frame. `SO_ID.csv` có 34 dòng; `khac_biet_p2.csv` còn **0 dòng**; kiểm tra kích thước trên ngưỡng 15% còn **0 cảnh báo**. Bản có **27 mốc Outside, 0 mốc Occluded**. `python3 tools/kiem_tra.py --phase 2 --so-nguoi 4` báo **0 lỗi và 0 cảnh báo**. Sau khi kiểm tra lại ảnh và LiDAR, GID 4 và 8 kết thúc sớm hơn. Chi tiết và giới hạn của lần hiệu chỉnh này được ghi tại `QUYET_DINH.md`.
 
 ## 8. Kiểm tra hồi cứu frame 0 và 12
 
@@ -52,4 +52,4 @@ Từ `nop_bai/p1/nhom.json`, frame **0** có **22 cuboid**: 3 Car, 2 Cyclist, 17
 
 ## 9. Kết luận và nộp bài
 
-Phase 1 có 557 Shape, 0 bất đồng sau kiểm chéo. Phase 2 có 34 Track, 557 cuboid đang hiện, 34 dòng `SO_ID.csv`, 0 bất đồng khi ghép và 0 cảnh báo kích thước trên ngưỡng 15% sau quyết định của nhóm. Bản gốc cá nhân hai phase được giữ riêng; các tệp ZIP làm việc không nằm trong commit. Repo nhóm đã có hiện vật Phase 1, Phase 2 và năm báo cáo. Theo `SUBMISSION.md`, mỗi thành viên vẫn phải nộp link repo trên LMS bằng tài khoản cá nhân; không có bằng chứng LMS trong workspace này.
+Phase 1 có 557 Shape, 0 bất đồng sau kiểm chéo. Phase 2 có 34 Track, 550 cuboid đang hiện, 34 dòng `SO_ID.csv`, 0 bất đồng khi ghép và 0 cảnh báo kích thước trên ngưỡng 15% sau quyết định của nhóm. Bản gốc cá nhân hai phase được giữ riêng; các tệp ZIP làm việc không nằm trong commit. Repo nhóm đã có hiện vật Phase 1, Phase 2 và năm báo cáo. Theo `SUBMISSION.md`, mỗi thành viên vẫn phải nộp link repo trên LMS bằng tài khoản cá nhân; không có bằng chứng LMS trong workspace này.

@@ -17,7 +17,7 @@
 
 ## Kết quả Phase 2
 
-ZIP `daoquangtuan.zip` có 29 Track; 28 ID dạng chữ và một Track thiếu ID. `GUIDELINE.md` yêu cầu `gid` số nguyên dương. Bản sau kiểm chéo có 30 Track và 200 cuboid đang hiện trên frame 9–15; Track tăng vì đồng bộ Car ở frame 9 đã được nhóm giữ từ bản Hào. Nhóm nối ID theo frame 9 và 15 trong bảng 34 ID, rồi ghép còn 0 bất đồng.
+ZIP `daoquangtuan.zip` có 29 Track; 28 ID dạng chữ và một Track thiếu ID. `GUIDELINE.md` yêu cầu `gid` số nguyên dương. Bản sau kiểm chéo có 30 Track và 198 cuboid đang hiện trên frame 9–15 sau khi đặt Outside cho GID 4 từ frame 14. Số Track tăng vì đồng bộ Car ở frame 9 đã được nhóm giữ từ bản Hào. Nhóm nối ID theo frame 9 và 15 trong bảng 34 ID, rồi ghép còn 0 bất đồng.
 
 Ca khó là các Pedestrian đứng gần nhau ở frame gối: đổi ID chữ sang số theo thứ tự tên có thể tráo vật. Bảng `chia_task/p2/DE_XUAT_ID.csv` lưu Track nguồn, ID cục bộ và ID nhóm đã xác nhận để truy vết. Ở frame 15, nhóm dùng hình học đã chốt trong Phase 1 và bỏ một Pedestrian ít điểm chỉ có trong bản Tuấn.
 
