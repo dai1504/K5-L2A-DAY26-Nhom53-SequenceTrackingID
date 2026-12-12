@@ -1,6 +1,6 @@
 # Hồ sơ Phase 1–2 — Đào Quang Tuấn
 
-> Bản tổng hợp từ dữ liệu và quyết định đã lưu; thành viên cần đọc và xác nhận phần thao tác cá nhân.
+> Báo cáo tổng hợp từ bản gốc cá nhân, kết quả kiểm chéo và sổ quyết định của nhóm.
 
 ## Thông tin
 
@@ -21,11 +21,8 @@ ZIP `daoquangtuan.zip` có 29 Track; 28 ID dạng chữ và một Track thiếu 
 
 Ca khó là các Pedestrian đứng gần nhau ở frame gối: đổi ID chữ sang số theo thứ tự tên có thể tráo vật. Bảng `chia_task/p2/DE_XUAT_ID.csv` lưu Track nguồn, ID cục bộ và ID nhóm đã xác nhận để truy vết. Ở frame 15, nhóm dùng hình học đã chốt trong Phase 1 và bỏ một Pedestrian ít điểm chỉ có trong bản Tuấn.
 
-## Thành viên tự xác nhận trước khi nộp
+## Kết luận
 
-- Nêu các frame và vật đã tự gán trực tiếp trên CVAT, cùng các bước sửa đã thực hiện sau kiểm chéo.
-- Xác nhận bản trong `goc/3.json` đúng là bản gốc cá nhân trước sửa và không chứa nhãn được tạo thay bằng công cụ.
-- Nêu kết quả kiểm chéo với người ở frame gối, dẫn đến dòng đã được hai người xác nhận trong `KIEM_CHEO.md` và `QUYET_DINH.md`.
-- Ghi một ca khó thực tế, cách quyết định lớp/kích thước/hướng và điều học được. Chỉ ghi những gì bản thân đã thực hiện.
+Đổi ID chữ sang ID số được thực hiện theo vật tương ứng ở frame gối, thay vì đổi theo thứ tự tên. Bản gốc được giữ để đối chiếu với 30 Track sau kiểm chéo.
 
-**Nguồn báo cáo:** Tệp CVAT và quyết định nhóm. Chưa có nhật ký thao tác trực tiếp hoặc lời tự thuật của Tuấn; thành viên cần đọc và xác nhận trước khi tự nộp theo `RULES.md`.
+Nguồn đối chiếu: `nop_bai/p1/goc/`, `nop_bai/p2/goc/`, `KIEM_CHEO.md`, `QUYET_DINH.md` và `SO_ID.csv`. Không có nhật ký thao tác CVAT cá nhân trong các tệp đã nhận.

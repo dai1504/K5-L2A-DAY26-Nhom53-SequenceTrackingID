@@ -1,6 +1,6 @@
 # Hồ sơ Phase 1–2 — Phan Thanh Hào
 
-> Bản tổng hợp từ dữ liệu và quyết định đã lưu; thành viên cần đọc và xác nhận phần thao tác cá nhân.
+> Báo cáo tổng hợp từ bản gốc cá nhân, kết quả kiểm chéo và sổ quyết định của nhóm.
 
 ## Thông tin
 
@@ -21,11 +21,8 @@ ZIP `hao-track.zip` có 30 Track với `gid` số riêng, không còn Shape rờ
 
 Ca khó ở frame 9 là một Car chỉ có trong bản Hào và một Pedestrian ít điểm chỉ có trong bản Tuấn. Nhóm đã chốt giữ Car, bỏ Pedestrian. Kết quả cho thấy Track đầy đủ trong một khúc chưa bảo đảm ID đúng khi ghép chuỗi; cần bàn giao ID ở hai đầu đoạn.
 
-## Thành viên tự xác nhận trước khi nộp
+## Kết luận
 
-- Nêu các frame và vật đã tự gán trực tiếp trên CVAT, cùng các bước sửa đã thực hiện sau kiểm chéo.
-- Xác nhận bản trong `goc/2.json` đúng là bản gốc cá nhân trước sửa và không chứa nhãn được tạo thay bằng công cụ.
-- Nêu kết quả kiểm chéo với người ở frame gối, dẫn đến dòng đã được hai người xác nhận trong `KIEM_CHEO.md` và `QUYET_DINH.md`.
-- Ghi một ca khó thực tế, cách quyết định lớp/kích thước/hướng và điều học được. Chỉ ghi những gì bản thân đã thực hiện.
+Bản mới của Hào giải quyết việc tạo Track trong khúc; phần kiểm chéo ở frame 4 và 9 giúp nối các ID cục bộ sang sổ ID chung mà không làm mất 163 cuboid của đoạn.
 
-**Nguồn báo cáo:** Tệp CVAT và quyết định nhóm. Chưa có nhật ký thao tác trực tiếp hoặc lời tự thuật của Hào; thành viên cần đọc và xác nhận trước khi tự nộp theo `RULES.md`.
+Nguồn đối chiếu: `nop_bai/p1/goc/`, `nop_bai/p2/goc/`, `KIEM_CHEO.md`, `QUYET_DINH.md` và `SO_ID.csv`. Không có nhật ký thao tác CVAT cá nhân trong các tệp đã nhận.

@@ -30,9 +30,9 @@ Dữ liệu đã được chuyển sang hệ tọa độ cố định. Vì vậy
 
 Chi tiết từng vị trí nằm ở `chia_task/de_xuat_p1_hoa_giai/DE_XUAT_25.csv`; tệp này là nhật ký kỹ thuật, không thay thế bản gốc cá nhân hoặc quyết định trên CVAT.
 
-## 5. Đóng góp và phần còn cần thành viên tự viết
+## 5. Phân công và nguồn báo cáo
 
-`TEAM.md` ghi vai trò đã phân công. Bốn báo cáo cá nhân theo MSSV đã được soạn từ thông tin và bằng chứng tệp; mỗi thành viên cần rà, sửa và xác nhận phần thao tác thực tế của mình trước khi tự nộp. Hiệu chỉnh chung frame 0 và 12 chưa có biên bản độc lập trong tệp hiện có; nhóm bổ sung nếu đã thực hiện.
+`TEAM.md` ghi vai trò và khúc frame của từng thành viên. Bốn báo cáo cá nhân theo MSSV trình bày dữ liệu gốc, kết quả kiểm chéo và ca khó có bằng chứng trong các tệp đã nhận. Project không có nhật ký thao tác CVAT độc lập của từng người; báo cáo không suy đoán các bước không được ghi nhận.
 
 ## 6. Bàn giao Phase 1
 
@@ -46,6 +46,10 @@ Nhóm xác nhận đã kiểm trên CVAT và đồng ý phương án **34 ID** t
 
 Bản nhóm cuối trong `nop_bai/p2/nhom.json` có **34 Track và 557 cuboid đang hiện trên 25 frame**, không trùng `gid` trong cùng frame. `SO_ID.csv` có 34 dòng; `khac_biet_p2.csv` còn **0 dòng**; kiểm tra kích thước trên ngưỡng 15% còn **0 cảnh báo**. Bản có **27 mốc Outside, 0 mốc Occluded**. `python3 tools/kiem_tra.py --phase 2 --so-nguoi 4` báo **0 lỗi cấu trúc**; 15 cảnh báo là ZIP làm việc được `.gitignore` loại khỏi commit.
 
-## 8. Phần thành viên cần xác nhận trước khi nộp cuối
+## 8. Kiểm tra hồi cứu frame 0 và 12
 
-Bốn báo cáo cá nhân đã có bản tổng hợp từ dữ liệu và quyết định nhóm. Chưa có nhật ký thao tác trực tiếp hoặc lời tự thuật của từng người, nên các thành viên cần đọc, sửa và xác nhận trước khi tự nộp theo `RULES.md`. Nhóm cũng cần bổ sung biên bản hiệu chỉnh chung frame 0 và 12 nếu đã thực hiện; phần này chưa có xác nhận trong tài liệu hiện có.
+Từ `nop_bai/p1/nhom.json`, frame **0** có **22 cuboid**: 3 Car, 2 Cyclist, 17 Pedestrian. Frame **12** có **29 cuboid**: 4 Car, 1 Van, 1 Truck, 2 Cyclist, 21 Pedestrian. Các số này là kiểm tra hồi cứu bản nhóm cuối; trong dữ liệu đã nhận **không có bốn bản gán độc lập ở hai frame này**, nên không thể tính mức bất đồng trước hiệu chỉnh hoặc khẳng định một buổi hiệu chỉnh chung đã diễn ra.
+
+## 9. Kết luận và nộp bài
+
+Phase 1 có 557 Shape, 0 bất đồng sau kiểm chéo. Phase 2 có 34 Track, 557 cuboid đang hiện, 34 dòng `SO_ID.csv`, 0 bất đồng khi ghép và 0 cảnh báo kích thước trên ngưỡng 15% sau quyết định của nhóm. Bản gốc cá nhân hai phase được giữ riêng; các tệp ZIP làm việc không nằm trong commit. Repo nhóm đã có hiện vật Phase 1, Phase 2 và năm báo cáo. Theo `SUBMISSION.md`, mỗi thành viên vẫn phải nộp link repo trên LMS bằng tài khoản cá nhân; không có bằng chứng LMS trong workspace này.

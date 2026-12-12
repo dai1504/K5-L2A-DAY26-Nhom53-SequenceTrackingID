@@ -39,3 +39,5 @@ Nguồn ban đầu: `thannt.zip`, `hao-track.zip`, `daoquangtuan.zip`, `dai-new.
 Sau khi đổi ID và đồng bộ hình học theo bản Phase 1 đã chốt, công cụ `tools/ghep.py --track` ghi 0 dòng trong `khac_biet_p2.csv`. Bản nhóm có 34 Track, 557 cuboid đang hiện và không có hai cuboid cùng `gid` trên một frame.
 
 Nhóm đã kiểm trên CVAT và đồng ý áp dụng kích thước trung vị cho 20 Track; kiểm tra lại còn **0 cảnh báo kích thước trên 15%** (`chia_task/p2/QC_KICH_THUOC.csv`). Nhóm cũng xác nhận ba Track `gid=18/23/30` rời vùng rồi tái xuất hiện, nên giữ `Outside` tại frame 6/7/7. Bản cuối có 27 mốc `Outside`, 0 mốc `Occluded`; `khac_biet_p2.csv` vẫn có **0 dòng** sau khi ghép lại.
+
+Kiểm tra hồi cứu frame 0 và 12 từ bản Phase 1 cuối cho kết quả 22 và 29 cuboid. Không có bốn bản gán độc lập ở hai frame này trong dữ liệu đã nhận, nên biên bản không ghi số bất đồng trước hiệu chỉnh.
