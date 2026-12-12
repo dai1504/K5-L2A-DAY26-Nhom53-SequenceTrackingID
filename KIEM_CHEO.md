@@ -1,6 +1,6 @@
 # Biên bản kiểm chéo Phase 1 — sau xác nhận của nhóm
 
-Các dòng dưới đây được công cụ phát hiện khi ghép bốn tệp hiện hành. Người dùng xác nhận các cặp thành viên đã cùng xem trên CVAT và đồng ý toàn bộ phương án ngày 12/12/2026. Các bản sau kiểm chéo đã được cập nhật; bản gốc cá nhân giữ nguyên.
+Các dòng dưới đây được công cụ phát hiện khi ghép bốn tệp hiện hành. Ngày 12/12/2026, các cặp phụ trách frame gối: Thản – Hào (frame 4), Hào – Tuấn (frame 9), Tuấn – Đại (frame 15) đã cùng xem trên CVAT và nhóm thống nhất toàn bộ phương án. Các bản sau kiểm chéo đã được cập nhật; bản gốc cá nhân giữ nguyên.
 
 | Phase | Cặp cần kiểm | Frame | Lớp và vị trí (x, y) | Vấn đề | Trạng thái |
 |---|---|---:|---|---|---|
@@ -30,11 +30,11 @@ Các dòng dưới đây được công cụ phát hiện khi ghép bốn tệp 
 | 1 | Tuấn ↔ Đại | 15 | Pedestrian (23.5, -8.8) | kích thước lệch quá 15% | Đã xác nhận 12/12 |
 | 1 | Tuấn ↔ Đại | 15 | Car (-1.2, 11.8) | kích thước lệch quá 15% | Đã xác nhận 12/12 |
 
-**Tổng:** 25 dòng; frame 4: 11, frame 9: 2, frame 15: 12. Tệp chi tiết máy đọc được: `chia_task/PHASE1_NEW_CONFLICTS.csv`. Đã áp dụng 24 thao tác cho 25 dòng khác biệt; một cặp có đồng thời lỗi lớp và kích thước. `khac_biet_p1.csv` sau ghép còn 0 dòng.
+**Tổng:** 25 dòng; frame 4: 11, frame 9: 2, frame 15: 12. Đã áp dụng 24 thao tác cho 25 dòng khác biệt; một cặp có đồng thời lỗi lớp và kích thước. `khac_biet_p1.csv` sau ghép còn 0 dòng.
 
 ## Kiểm chéo Phase 2
 
-Nguồn ban đầu: `thannt.zip`, `hao-track.zip`, `daoquangtuan.zip`, `dai-new.zip`. Kiểm tra tự động trước thống nhất ghi 108 cảnh báo tại frame gối: 40 ở frame 4, 28 ở frame 9, 40 ở frame 15 (`chia_task/p2/khac_biet_hao_track.csv`). Người dùng xác nhận nhóm đã kiểm trên CVAT và đồng ý phương án 34 ID ở `chia_task/p2/DE_XUAT_ID.csv`, gồm bốn cặp cần kiểm. Nhóm cũng xác nhận `gid=3` dùng lớp Van toàn Track.
+Nguồn ban đầu: `thannt.zip`, `hao-track.zip`, `daoquangtuan.zip`, `dai-new.zip`. Kiểm tra tự động trước thống nhất ghi 108 cảnh báo tại frame gối: 40 ở frame 4, 28 ở frame 9, 40 ở frame 15 (`chia_task/p2/khac_biet_hao_track.csv`). Cả nhóm đã kiểm trên CVAT và thống nhất phương án 34 ID ở `chia_task/p2/DE_XUAT_ID.csv`, gồm bốn cặp cần kiểm. Nhóm cũng xác nhận `gid=3` dùng lớp Van toàn Track.
 
 Sau khi đổi ID và đồng bộ hình học theo bản Phase 1 đã chốt, công cụ `tools/ghep.py --track` ghi 0 dòng trong `khac_biet_p2.csv`. Bản nhóm có 34 Track, 550 cuboid đang hiện và không có hai cuboid cùng `gid` trên một frame.
 
