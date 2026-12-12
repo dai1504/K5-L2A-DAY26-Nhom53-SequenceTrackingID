@@ -4,7 +4,7 @@
 
 - Tên nhóm: Nhom53
 - Lớp / Level: K5-L2A
-- Repo nhóm: `K5-L2A-Day26-Nhom53-Sequence-Tracking-ID`
+- Repo nhóm: `K5-L2A-DAY26-Nhom53-SequenceTrackingID`
 - Email thành viên: chưa được cung cấp; bổ sung nếu lớp yêu cầu.
 
 ## Phân công CVAT
